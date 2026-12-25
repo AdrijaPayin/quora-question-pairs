@@ -4,8 +4,9 @@ import pickle
 
 model = pickle.load(open('model.pkl','rb'))
 
-print("Model features:", model.n_features_in_)
-print("Vectorizer features:", cv.transform(["test"]).shape[1])
+print("Model expects:", model.n_features_in_)
+print("Vectorizer vocabulary:", len(helper.cv.vocabulary_))
+print("Generated features:", helper.query_point_creator("hello", "hi").shape[1])
 
 st.header('Duplicate Question Pairs')
 
