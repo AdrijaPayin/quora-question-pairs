@@ -4,6 +4,9 @@ import pickle
 
 model = pickle.load(open('model.pkl','rb'))
 
+print("Model features:", model.n_features_in_)
+print("Vectorizer features:", cv.transform(["test"]).shape[1])
+
 st.header('Duplicate Question Pairs')
 
 q1 = st.text_input('Enter question 1')
